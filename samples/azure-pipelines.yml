@@ -1,0 +1,21 @@
+trigger: ['*']
+
+pool:
+  vmImage: 'ubuntu-latest'
+
+variables:
+  environment: production
+  apiToken: 'azp_demo_hardcoded_token_98765'
+
+stages:
+  - stage: Build
+    jobs:
+      - job: Compile
+        steps:
+          - task: AzureCLI@2
+          - task: BicepDeploy@0
+  - stage: Deploy
+    jobs:
+      - deployment: ProdDeploy
+        steps:
+          - task: AzureResourceManagerTemplateDeployment@3

@@ -1,0 +1,323 @@
+{
+  "name": "zovo-azure-bicep-pipelines-viewer",
+  "displayName": "Azure Bicep & Pipelines Viewer",
+  "description": "Inspect *.bicep, *.bicepparam, azure-pipelines.yml and azuredeploy.json offline in VS Code: Azure resource matrix, pipeline stages and cloud security audit.",
+  "version": "0.1.0",
+  "publisher": "zovo",
+  "license": "MIT",
+  "icon": "icon.png",
+  "galleryBanner": {
+    "color": "#0F172A",
+    "theme": "dark"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/theluckystrike/azure-bicep-pipelines-viewer-vscode"
+  },
+  "bugs": {
+    "url": "https://github.com/theluckystrike/azure-bicep-pipelines-viewer-vscode/issues"
+  },
+  "homepage": "https://github.com/theluckystrike/azure-bicep-pipelines-viewer-vscode#readme",
+  "engines": {
+    "vscode": "^1.75.0"
+  },
+  "categories": [
+    "Other",
+    "Visualization"
+  ],
+  "keywords": [
+    "azure",
+    "bicep",
+    "arm",
+    "pipelines",
+    "devops",
+    "iac",
+    "security",
+    "viewer"
+  ],
+  "main": "./src/extension.js",
+  "activationEvents": [
+    "onUri",
+    "onCustomEditor:zovo-bicepview.viewer"
+  ],
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": true
+    },
+    "virtualWorkspaces": true
+  },
+  "contributes": {
+    "customEditors": [
+      {
+        "viewType": "zovo-bicepview.viewer",
+        "displayName": "Azure Bicep & Pipelines Viewer",
+        "selector": [
+          {
+            "filenamePattern": "*.bicep"
+          },
+          {
+            "filenamePattern": "*.bicepparam"
+          },
+          {
+            "filenamePattern": "azure-pipelines.yml"
+          },
+          {
+            "filenamePattern": "azure-pipelines.yaml"
+          },
+          {
+            "filenamePattern": "azuredeploy.json"
+          }
+        ],
+        "priority": "default"
+      }
+    ],
+    "commands": [
+      {
+        "command": "zovoBicepview.openWith",
+        "title": "Open in Azure Bicep & Pipelines Viewer",
+        "category": "Azure Bicep & Pipelines Viewer",
+        "icon": "$(cloud)"
+      },
+      {
+        "command": "zovoBicepview.openSample",
+        "title": "Open the Sample Bicep File",
+        "category": "Azure Bicep & Pipelines Viewer"
+      },
+      {
+        "command": "zovoBicepview.openWalkthrough",
+        "title": "Get Started",
+        "category": "Azure Bicep & Pipelines Viewer"
+      },
+      {
+        "command": "zovoBicepview.moreViewers",
+        "title": "More free tools by Zovo",
+        "category": "Azure Bicep & Pipelines Viewer"
+      },
+      {
+        "command": "zovoBicepview.supportDeveloper",
+        "title": "Support the developer",
+        "category": "Azure Bicep & Pipelines Viewer"
+      },
+      {
+        "command": "zovoBicepview.auditAzureConfig",
+        "title": "Audit Azure IaC & CI security (Pro, 1 free try)",
+        "category": "Azure Bicep & Pipelines Viewer"
+      },
+      {
+        "command": "zovoBicepview.diffAzureConfigs",
+        "title": "Compare two Azure configs (Pro, 1 free try)",
+        "category": "Azure Bicep & Pipelines Viewer"
+      },
+      {
+        "command": "zovoBicepview.exportAzureInventory",
+        "title": "Export Azure config inventory (Pro, 1 free try)",
+        "category": "Azure Bicep & Pipelines Viewer"
+      },
+      {
+        "command": "zovoBicepview.zovoPro.auditAzureConfig",
+        "title": "Zovo Pro: Audit Azure IaC & CI security"
+      },
+      {
+        "command": "zovoBicepview.zovoPro.diffAzureConfigs",
+        "title": "Zovo Pro: Compare two Azure configs"
+      },
+      {
+        "command": "zovoBicepview.zovoPro.exportAzureInventory",
+        "title": "Zovo Pro: Export Azure config inventory"
+      },
+      {
+        "command": "zovoBicepview.zovoTitle.auditAzureConfig",
+        "title": "Zovo Pro: Audit Azure IaC & CI security"
+      },
+      {
+        "command": "zovoBicepview.zovoTitle.diffAzureConfigs",
+        "title": "Zovo Pro: Compare two Azure configs"
+      },
+      {
+        "command": "zovoBicepview.zovoTitle.exportAzureInventory",
+        "title": "Zovo Pro: Export Azure config inventory"
+      },
+      {
+        "command": "zovoBicepview.getPro",
+        "title": "Get Zovo Pro (USD 19 once, all Zovo extensions)",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoBicepview.payWithPayPal",
+        "title": "Pay for Zovo Pro with PayPal (USD 19, team of 5 USD 59)",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoBicepview.unlockWithSponsors",
+        "title": "I already paid: activate with GitHub Sponsors",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoBicepview.enterLicenseKey",
+        "title": "Enter Zovo Pro license key",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoBicepview.removeLicense",
+        "title": "Remove Zovo Pro from this editor",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoBicepview.payByCard",
+        "title": "Pay for Zovo Pro by card (USD 19)",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoBicepview.enterKey",
+        "title": "Enter a key",
+        "category": "Zovo Pro"
+      }
+    ],
+    "menus": {
+      "editor/title": [
+        {
+          "command": "zovoBicepview.zovoTitle.auditAzureConfig",
+          "when": "activeCustomEditorId == 'zovo-bicepview.viewer' && config.zovoBicepview.showProTools",
+          "group": "zovoPro@1"
+        },
+        {
+          "command": "zovoBicepview.zovoTitle.diffAzureConfigs",
+          "when": "activeCustomEditorId == 'zovo-bicepview.viewer' && config.zovoBicepview.showProTools",
+          "group": "zovoPro@2"
+        },
+        {
+          "command": "zovoBicepview.zovoTitle.exportAzureInventory",
+          "when": "activeCustomEditorId == 'zovo-bicepview.viewer' && config.zovoBicepview.showProTools",
+          "group": "zovoPro@3"
+        }
+      ],
+      "explorer/context": [
+        {
+          "command": "zovoBicepview.openWith",
+          "when": "resourceFilename =~ /^(.+\\.bicep(param)?|azure-pipelines\\.ya?ml|azuredeploy\\.json)$/i && !explorerResourceIsFolder",
+          "group": "navigation@9"
+        },
+        {
+          "command": "zovoBicepview.zovoPro.auditAzureConfig",
+          "when": "resourceFilename =~ /^(.+\\.bicep(param)?|azure-pipelines\\.ya?ml|azuredeploy\\.json)$/i && !explorerResourceIsFolder && config.zovoBicepview.showProTools",
+          "group": "zovoPro@1"
+        },
+        {
+          "command": "zovoBicepview.zovoPro.diffAzureConfigs",
+          "when": "resourceFilename =~ /^(.+\\.bicep(param)?|azure-pipelines\\.ya?ml|azuredeploy\\.json)$/i && !explorerResourceIsFolder && config.zovoBicepview.showProTools",
+          "group": "zovoPro@2"
+        },
+        {
+          "command": "zovoBicepview.zovoPro.exportAzureInventory",
+          "when": "resourceFilename =~ /^(.+\\.bicep(param)?|azure-pipelines\\.ya?ml|azuredeploy\\.json)$/i && !explorerResourceIsFolder && config.zovoBicepview.showProTools",
+          "group": "zovoPro@3"
+        }
+      ],
+      "commandPalette": [
+        {
+          "command": "zovoBicepview.auditAzureConfig",
+          "when": "config.zovoBicepview.showProTools"
+        },
+        {
+          "command": "zovoBicepview.diffAzureConfigs",
+          "when": "config.zovoBicepview.showProTools"
+        },
+        {
+          "command": "zovoBicepview.exportAzureInventory",
+          "when": "config.zovoBicepview.showProTools"
+        },
+        {
+          "command": "zovoBicepview.zovoPro.auditAzureConfig",
+          "when": "false"
+        },
+        {
+          "command": "zovoBicepview.zovoPro.diffAzureConfigs",
+          "when": "false"
+        },
+        {
+          "command": "zovoBicepview.zovoPro.exportAzureInventory",
+          "when": "false"
+        },
+        {
+          "command": "zovoBicepview.zovoTitle.auditAzureConfig",
+          "when": "false"
+        },
+        {
+          "command": "zovoBicepview.zovoTitle.diffAzureConfigs",
+          "when": "false"
+        },
+        {
+          "command": "zovoBicepview.zovoTitle.exportAzureInventory",
+          "when": "false"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "Azure Bicep & Pipelines Viewer",
+      "properties": {
+        "zovoBicepview.maxFileMB": {
+          "type": "number",
+          "default": 16,
+          "minimum": 1,
+          "maximum": 128,
+          "description": "Azure Bicep, ARM and Pipelines files up to this size open in Azure Bicep & Pipelines Viewer."
+        },
+        "zovoBicepview.pageSize": {
+          "type": "number",
+          "default": 100,
+          "minimum": 20,
+          "maximum": 500,
+          "description": "Parsed Azure resources, parameters, pipeline stages and security checks shown on one page."
+        },
+        "zovoBicepview.showProTools": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show the Zovo Pro tools (security audit, config diff and inventory export) in the Command Palette, the Explorer menu, the editor title menu and the viewer toolbar. Everything free stays visible."
+        },
+        "zovoBicepview.askForRating": {
+          "type": "boolean",
+          "default": true,
+          "description": "Ask once for a store rating after 3 Azure Bicep or Pipelines files open without an error across 2 days. Choosing No thanks never asks again. Nothing is sent anywhere."
+        },
+        "zovoBicepview.showSupportLinks": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show the small Rate, More free tools and Zovo Pro links at the bottom of the viewer. Nothing is sent anywhere."
+        },
+        "zovo.bicepview.trial.enabled": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show the 7-day Zovo Pro trial button in the Pro panel."
+        }
+      }
+    },
+    "walkthroughs": [
+      {
+        "id": "zovoBicepview.start",
+        "title": "Get started with Azure Bicep & Pipelines Viewer",
+        "description": "Inspect *.bicep, *.bicepparam, azure-pipelines.yml and azuredeploy.json offline in VS Code.",
+        "steps": [
+          {
+            "id": "open",
+            "title": "Open an Azure Bicep, ARM or Pipelines file",
+            "description": "Click any .bicep, .bicepparam, azure-pipelines.yml or azuredeploy.json file in the Explorer, or run Open in Azure Bicep & Pipelines Viewer.\n[Open the sample Bicep file](command:zovoBicepview.openSample)",
+            "media": {
+              "image": "images/screenshot.png",
+              "altText": "A main.bicep file open in the viewer showing Azure resources, parameters and security findings."
+            },
+            "completionEvents": [
+              "onCommand:zovoBicepview.openSample"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "scripts": {
+    "test": "node scripts/test.js",
+    "package": "npx -y @vscode/vsce@3 package --no-dependencies"
+  },
+  "sponsor": {
+    "url": "https://github.com/sponsors/theluckystrike/sponsorships?tier_id=679878"
+  }
+}
